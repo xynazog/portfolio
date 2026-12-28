@@ -35,8 +35,8 @@ export const contact: Contact = {
     github: "https://github.com/xynazog",
     x: "https://x.com/xynazog",
   },
-  scopes_supported: ["EM", "PM", "Staff Eng"],
-  audience: ["AI labs", "product companies"],
+  scopes_supported: ["EM", "TLM", "Staff Eng"],
+  audience: ["AI labs", "AI infra"],
   response_time: "usually within a day",
 };
 
