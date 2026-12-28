@@ -1,0 +1,98 @@
+---
+import SectionHeader from "../ui/SectionHeader.astro";
+import { issuedPatents, pendingPatents } from "../../lib/patents";
+
+/**
+ * Patents: two short groups (issued, pending). Each row links out to
+ * Google Patents. Same mono-label / serif-value grammar as the About
+ * sidebar and the work tiles.
+ */
+
+const groups = [
+  { label: "issued", patents: issuedPatents },
+  { label: "pending", patents: pendingPatents },
+];
+---
+
+<section id="patents" class="section patents">
+  <div class="container-page">
+    <SectionHeader id="patents" eyebrow="patents" count={3} />
+
+    <div class="patents__groups">
+      {groups.map((g) => (
+        <div class="patents__group">
+          <h3 class="patents__label font-mono text-mono-sm">
+            {g.label} ({g.patents.length})
+          </h3>
+          <ul class="patents__list">
+            {g.patents.map((p) => (
+              <li>
+                <a class="patents__item" href={p.href} target="_blank" rel="noreferrer">
+                  <span class="patents__title font-serif">{p.title}</span>
+                  <span class="patents__number font-mono text-mono-sm">
+                    {p.number} &rarr;
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .patents__groups {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2rem, 4vw, 3rem);
+  }
+  .patents__label {
+    color: var(--color-muted);
+    text-transform: lowercase;
+    letter-spacing: 0.04em;
+    font-weight: 500;
+    margin: 0 0 0.75rem;
+  }
+  .patents__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .patents__item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1.5rem;
+    padding: 0.9rem 0;
+    border-top: 1px solid var(--color-border);
+  }
+  .patents__list li:last-child .patents__item {
+    border-bottom: 1px solid var(--color-border);
+  }
+  .patents__title {
+    color: var(--color-fg);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    transition: color 220ms var(--ease-out-soft);
+  }
+  .patents__number {
+    color: var(--color-muted);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    transition: color 220ms var(--ease-out-soft);
+  }
+  .patents__item:hover .patents__title,
+  .patents__item:focus-visible .patents__title {
+    color: var(--color-fg-hi);
+  }
+  .patents__item:hover .patents__number,
+  .patents__item:focus-visible .patents__number {
+    color: var(--color-accent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .patents__title, .patents__number { transition: none; }
+  }
+</style>

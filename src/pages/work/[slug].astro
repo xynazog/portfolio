@@ -18,7 +18,7 @@ const { study } = Astro.props;
 const shippedHeader = study.shippedHeader ?? "What we shipped";
 ---
 
-<Base title={`${study.title} — Ankit Bhagat`}>
+<Base title={`${study.title} · Ankit Bhagat`}>
   <article class="container-page section case-study">
     <a class="case-study__back font-mono text-mono-sm" href="/#work">
       &larr; back to selected work
@@ -26,7 +26,7 @@ const shippedHeader = study.shippedHeader ?? "What we shipped";
 
     <header class="case-study__header">
       <p class="font-mono text-mono-sm case-study__meta">
-        {study.context} — {study.dateRange}
+        {study.context} · {study.dateRange}
       </p>
       <h1 class="case-study__title font-display">{study.title}</h1>
     </header>
@@ -76,7 +76,7 @@ const shippedHeader = study.shippedHeader ?? "What we shipped";
               nodes={study.diagram.nodes}
               edges={study.diagram.edges}
               caption={study.diagram.caption}
-              ariaLabel={`${study.title} — flow diagram`}
+              ariaLabel={`${study.title}, flow diagram`}
             />
           </section>
         )}
